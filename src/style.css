@@ -1,0 +1,485 @@
+/* Import Google Fonts for better Khmer script rendering */
+@import url('https://fonts.googleapis.com/css2?family=Hanuman:wght@400;700&family=Koulen&display=swap');
+
+/* --- New Color Palette --- */
+:root {
+  --primary-color: #1f3a93; /* A deep, professional blue */
+  --secondary-color: #60a3bc; /* A cool blue-gray for accents */
+  --accent-color: #ffc400; /* A vibrant yellow for highlights */
+  --background-color: #f5f5f5; /* Light gray background */
+  --card-bg-color: #ffffff; /* White card backgrounds */
+  --text-color: #333333; /* Dark gray for readability */
+}
+
+/* --- General Body Styles --- */
+body {
+    background-color: var(--background-color);
+    font-family: 'Hanuman', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+    color: var(--text-color);
+}
+
+/* --- Main Calculator Window --- */
+.calculator-window {
+    width: 850px;
+    max-width: 100%;
+    border: 1px solid #ddd;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    background-color: var(--card-bg-color);
+}
+
+.app-header {
+    background-color: var(--primary-color);
+    padding: 12px 20px;
+    border-bottom: 2px solid var(--accent-color);
+}
+
+.app-header h1 {
+    color: var(--accent-color);
+    font-family: 'Koulen', 'Arial Black', sans-serif;
+    font-size: 1.6rem;
+    text-align: center;
+    margin: 0;
+    font-weight: bold;
+}
+
+.content-area {
+    padding: 30px;
+    position: relative;
+}
+
+.content-title {
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    margin: 0 0 30px 0;
+    font-weight: bold;
+}
+
+.loan-option {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.loan-button {
+    width: 250px;
+    padding: 10px 15px;
+    background-color: var(--secondary-color);
+    color: var(--card-bg-color);
+    border: 1px solid var(--primary-color);
+    font-size: 1.1rem;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.loan-button:hover {
+    background-color: #5587a3;
+}
+
+.loan-description {
+    margin-left: 20px;
+    font-size: 1rem;
+    color: #666;
+}
+
+.help-widget {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.help-button-main {
+    width: 70px;
+    height: 70px;
+    background-color: var(--accent-color);
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+    border-radius: 8px;
+    font-size: 3rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.help-text {
+    color: var(--primary-color);
+    font-weight: bold;
+    font-size: 1rem;
+    margin: 10px 0;
+}
+
+.help-button-secondary {
+    width: 40px;
+    height: 40px;
+    background-color: var(--secondary-color);
+    border: 2px solid var(--primary-color);
+    border-radius: 50%;
+}
+
+.app-footer {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+/* --- Staff Loan Page Styles --- */
+.staff-loan-container {
+    width: 950px;
+    max-width: 100%;
+    background-color: var(--card-bg-color);
+    border: 1px solid #ccc;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.staff-loan-header {
+    background-color: var(--primary-color);
+    color: var(--accent-color);
+    padding: 12px;
+    text-align: center;
+}
+
+.staff-loan-header h2 {
+    margin: 0;
+    font-size: 1.4rem;
+    font-family: 'Koulen', sans-serif;
+}
+
+.client-info-section {
+    display: flex;
+    background-color: var(--secondary-color);
+    padding: 25px;
+    gap: 30px;
+}
+
+.client-form {
+    flex-grow: 1;
+}
+
+.form-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.form-row label {
+    width: 200px;
+    color: white;
+    font-size: 0.95rem;
+}
+
+.client-form .form-row input,
+.client-form .form-row select {
+    width: 300px;
+    box-sizing: border-box;
+    background-color: var(--background-color);
+    border: 1px solid #aaa;
+    padding: 6px 10px;
+    font-family: 'Hanuman', sans-serif;
+    text-align: right;
+    color: var(--text-color);
+}
+
+.client-form .form-row select {
+    text-align: left;
+}
+
+.form-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.action-btn {
+    background-color: var(--accent-color);
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    width: 100px;
+    height: 40px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.action-btn:hover {
+    background-color: #ffd43f;
+}
+
+.action-btn .btn-text {
+    font-size: 0.8rem;
+    margin-left: 8px;
+    font-weight: bold;
+}
+
+.scorecard-section {
+    padding: 20px;
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.scorecard-header {
+    text-align: center;
+    font-size: 1rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.scorecard-header p {
+    margin: 2px 0;
+}
+
+.scorecard-title {
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: bold;
+    background-color: var(--primary-color);
+    color: var(--accent-color);
+    padding: 8px;
+    margin: 0 0 15px 0;
+}
+
+.scorecard-info {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.scorecard-info .value {
+    color: var(--primary-color);
+}
+
+.scorecard-table,
+.variables-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.scorecard-table th,
+.scorecard-table td,
+.variables-table th,
+.variables-table td {
+    border: 1px solid var(--primary-color);
+    padding: 8px;
+    text-align: center;
+}
+
+.scorecard-table th,
+.variables-table th {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.scorecard-table tfoot td {
+    font-weight: bold;
+}
+
+.scorecard-table td:first-child {
+    text-align: left;
+}
+
+.variables-section {
+    padding: 20px;
+}
+
+.variables-table th {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.variables-table td {
+    text-align: right;
+}
+
+.variables-table td:first-child {
+    text-align: left;
+    font-weight: bold;
+}
+
+.variables-table .yellow-bg {
+    background-color: var(--accent-color);
+}
+
+.final-score-section {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 15px;
+    gap: 30px;
+    background-color: var(--primary-color);
+    border-top: 1px solid var(--accent-color);
+    border-bottom: 1px solid var(--accent-color);
+}
+
+.score-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.score-row label {
+    font-weight: bold;
+    color: white;
+}
+
+.score-row input {
+    width: 180px;
+    border: 2px solid var(--accent-color);
+    padding: 6px;
+    background-color: #fff;
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+.recommendation-section {
+    padding: 25px 20px;
+}
+
+.recommendation-section .rec-row {
+    display: flex;
+    gap: 25px;
+    align-items: flex-end;
+    margin-bottom: 25px;
+    padding-bottom: 25px;
+    border-bottom: 1px dotted #ccc;
+}
+
+.recommendation-section .rec-input-group {
+    flex-grow: 1;
+}
+
+.recommendation-section .rec-row label {
+    margin-bottom: 10px;
+    display: block;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+/* Updated styles for textarea and input to be white */
+.recommendation-section textarea {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+    border: 1px solid #999;
+    font-family: 'Hanuman', sans-serif;
+    font-size: 1rem;
+    resize: vertical;
+    min-height: 100px;
+    background-color: var(--card-bg-color);
+    color: var(--text-color);
+}
+
+.recommendation-section .rec-signature-group {
+    width: 250px;
+    flex-shrink: 0;
+}
+
+/* Updated styles for signature input to be white */
+.recommendation-section .rec-signature-group input {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+    border: 1px solid #999;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    border-bottom-style: dotted;
+    font-family: 'Hanuman', sans-serif;
+    font-size: 1rem;
+    text-align: center;
+    background-color: var(--card-bg-color);
+    color: var(--text-color);
+}
+
+.recommendation-section .rec-signature-group label {
+    font-size: 0.9rem;
+    text-align: center;
+    font-weight: normal;
+    color: #666;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Responsive Styles for Mobile Devices */
+@media (max-width: 768px) {
+    .client-info-section {
+        flex-direction: column;
+    }
+
+    .client-form .form-row {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: 15px;
+    }
+
+    .client-form .form-row label {
+        margin-bottom: 5px;
+    }
+
+    .client-form .form-row input,
+    .client-form .form-row textarea,
+    .client-form .form-row select {
+        width: 100%;
+    }
+
+    .form-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 20px;
+        gap: 5px;
+    }
+
+    .action-btn {
+        flex-grow: 1;
+    }
+
+    .scorecard-info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    .variables-table td,
+    .variables-table th,
+    .scorecard-table td,
+    .scorecard-table th {
+        white-space: nowrap;
+    }
+
+    .recommendation-section .rec-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .recommendation-section .rec-signature-group {
+        width: 100%;
+        margin-top: 15px;
+    }
+}
